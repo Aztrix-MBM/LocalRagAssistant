@@ -1,0 +1,478 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R] /Count 10 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 1145 >>
+stream
+BT
+/F1 13 Tf
+45 760 Td
+(Page 1: Introduction to Local-First RAG) Tj
+/F1 9.5 Tf
+0 -20 Td
+(Retrieval-Augmented Generation combines search with language models so answers stay grounded) Tj
+0 -12 Td
+(in real documents. Instead of relying solely on pre-trained weights, a local RAG pipeline) Tj
+0 -12 Td
+(extracts text from user files and indexes it on disk. Every response cites the exact file) Tj
+0 -12 Td
+(name and page number where supporting evidence appears. This design gives students,) Tj
+0 -12 Td
+(researchers, and engineers fast verification without sending private files to external) Tj
+0 -12 Td
+(servers.) Tj
+0 -12 Td
+0 -8 Td
+(Running AI locally protects sensitive contracts, lecture notes, and internal reports from) Tj
+0 -12 Td
+(accidental cloud exposure. Modern laptops can execute compact embedding models and) Tj
+0 -12 Td
+(eight-billion-parameter chat models offline once weights are downloaded. Latency remains) Tj
+0 -12 Td
+(predictable because no network round trips occur during retrieval or generation. Users) Tj
+0 -12 Td
+(retain full ownership of both their source documents and the derived vector index.) Tj
+0 -12 Td
+0 -8 Td
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 1129 >>
+stream
+BT
+/F1 13 Tf
+45 760 Td
+(Page 2: PDF Text Extraction with PdfPig) Tj
+/F1 9.5 Tf
+0 -20 Td
+(Portable Document Format files store characters with explicit coordinates rather than linear) Tj
+0 -12 Td
+(paragraphs. Extracting clean reading order requires reconstructing lines and word spacing) Tj
+0 -12 Td
+(from glyph positions. PdfPig inspects each page independently so citation metadata always) Tj
+0 -12 Td
+(preserves the original one-based page number. When a scanned page contains only raster) Tj
+0 -12 Td
+(images and no text operators, the extractor logs a warning and skips that page safely.) Tj
+0 -12 Td
+0 -8 Td
+(Robust document pipelines normalize erratic line breaks and collapse redundant whitespace) Tj
+0 -12 Td
+(before segmentation. Bullet lists, headings, and multi-column sections still require careful) Tj
+0 -12 Td
+(handling so words do not fuse together. Reading files asynchronously into memory prevents) Tj
+0 -12 Td
+(blocking threads while disk I/O completes. Clean extraction is the foundation because noisy) Tj
+0 -12 Td
+(tokens degrade both chunk boundaries and downstream vector similarity.) Tj
+0 -12 Td
+0 -8 Td
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 3872 >>
+stream
+BT
+/F1 13 Tf
+45 760 Td
+(Page 3: Sentence-Aware Chunking Strategy \(Long Page\)) Tj
+/F1 9.5 Tf
+0 -20 Td
+(Splitting documents into fixed character windows often slices mid-sentence and breaks) Tj
+0 -12 Td
+(semantic meaning. A sentence-aware chunker keeps complete thoughts intact so embeddings) Tj
+0 -12 Td
+(capture coherent ideas rather than fragments. Targeting roughly four hundred words per chunk) Tj
+0 -12 Td
+(balances context richness against retrieval precision. Adding a fifty-word overlap preserves) Tj
+0 -12 Td
+(continuity across adjacent chunks whenever a topic spans a boundary.) Tj
+0 -12 Td
+0 -8 Td
+(To build each chunk, the algorithm accumulates whole sentences until adding another sentence) Tj
+0 -12 Td
+(would exceed the target budget. If the next sentence only slightly overshoots the) Tj
+0 -12 Td
+(four-hundred-word mark and brings the total closer to target, it can still be included) Tj
+0 -12 Td
+(cleanly. When advancing to the next chunk, the chunker steps backward across complete) Tj
+0 -12 Td
+(trailing sentences until roughly fifty words of context are carried forward. This guarantees) Tj
+0 -12 Td
+(every chunk starts and ends at natural sentence boundaries.) Tj
+0 -12 Td
+0 -8 Td
+(Edge cases must also be handled gracefully during ingestion. Suppose a single run-on table) Tj
+0 -12 Td
+(row or malformed paragraph exceeds four hundred words without any terminating punctuation.) Tj
+0 -12 Td
+(In that rare scenario, the chunker falls back to splitting that oversized block on word) Tj
+0 -12 Td
+(boundaries so downstream embedding limits are respected. Meanwhile, every normal sentence) Tj
+0 -12 Td
+(remains completely untouched from start to finish. Predictable chunk sizes ensure consistent) Tj
+0 -12 Td
+(vector density across diverse documents.) Tj
+0 -12 Td
+0 -8 Td
+(Consistent metadata accompanies every chunk emitted by the pipeline. Each record tracks the) Tj
+0 -12 Td
+(source file name, the originating page number, a zero-based sequential chunk index, and the) Tj
+0 -12 Td
+(exact word count. Developers can inspect console output during early milestones to verify) Tj
+0 -12 Td
+(that overlaps look natural and readable. Once verified, the same chunks pass directly into) Tj
+0 -12 Td
+(embedding generation without modification.) Tj
+0 -12 Td
+0 -8 Td
+(Consider a student reviewing two hundred pages of distributed systems lecture notes before) Tj
+0 -12 Td
+(an exam. If a concept like Raft leader election starts near word three hundred eighty of a) Tj
+0 -12 Td
+(page and finishes at word four hundred sixty, a naive non-overlapping splitter would isolate) Tj
+0 -12 Td
+(the setup from the conclusion. With fifty-word sentence-level overlap, both chunks retain) Tj
+0 -12 Td
+(the transitional explanation, allowing the embedding model to match either half of the) Tj
+0 -12 Td
+(discussion reliably.) Tj
+0 -12 Td
+0 -8 Td
+(Furthermore, preserving sentence integrity makes retrieved context far easier for both the) Tj
+0 -12 Td
+(language model and human readers to verify. Instead of seeing truncated clauses like 'the) Tj
+0 -12 Td
+(protocol guarantees that all committed', the prompt receives complete, grammatical) Tj
+0 -12 Td
+(statements with exact page attribution. This directly improves answer faithfulness and) Tj
+0 -12 Td
+(reduces the chance of misinterpreting negated or conditional clauses in technical contracts) Tj
+0 -12 Td
+(and research papers.) Tj
+0 -12 Td
+0 -8 Td
+(In addition, keeping chunk boundaries deterministic ensures repeatable indexing across) Tj
+0 -12 Td
+(machines. Running the same PDF through the console tool with identical configuration in) Tj
+0 -12 Td
+(appsettings.json always yields identical chunk counts, word counts, and overlap spans. That) Tj
+0 -12 Td
+(repeatability is essential before introducing vector persistence in Milestone 2 and cosine) Tj
+0 -12 Td
+(similarity evaluation in Milestone 3.) Tj
+0 -12 Td
+0 -8 Td
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 1023 >>
+stream
+BT
+/F1 13 Tf
+45 760 Td
+(Page 4: Local Embeddings and Vector Representation) Tj
+/F1 9.5 Tf
+0 -20 Td
+(Embedding models map variable-length text chunks into fixed-dimension numeric vectors.) Tj
+0 -12 Td
+(Semantically similar sentences cluster near one another in vector space even when they use) Tj
+0 -12 Td
+(different vocabulary. The nomic-embed-text model runs efficiently inside Ollama on consumer) Tj
+0 -12 Td
+(hardware. Computing embeddings once during ingestion avoids expensive repeated model calls) Tj
+0 -12 Td
+(at query time.) Tj
+0 -12 Td
+0 -8 Td
+(Storing vectors in SQLite as packed little-endian floating-point byte arrays keeps) Tj
+0 -12 Td
+(deployment simple. No separate vector server or Docker container is required for a) Tj
+0 -12 Td
+(single-user desktop workflow. Brute-force cosine similarity across a few thousand chunks) Tj
+0 -12 Td
+(finishes in milliseconds inside managed C# code. Keeping storage lightweight lets the entire) Tj
+0 -12 Td
+(application run from a single executable.) Tj
+0 -12 Td
+0 -8 Td
+ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 13 0 R >>
+endobj
+13 0 obj
+<< /Length 1050 >>
+stream
+BT
+/F1 13 Tf
+45 760 Td
+(Page 5: Cosine Similarity and Retrieval Thresholds) Tj
+/F1 9.5 Tf
+0 -20 Td
+(Cosine similarity measures the angle between a query vector and each stored chunk vector.) Tj
+0 -12 Td
+(Scores range from negative one to positive one, where higher values indicate stronger) Tj
+0 -12 Td
+(conceptual alignment. Retrieving the top five matches gives the language model enough) Tj
+0 -12 Td
+(diverse context to synthesize an accurate reply. Applying a minimum similarity threshold) Tj
+0 -12 Td
+(filters out unrelated passages before prompting begins.) Tj
+0 -12 Td
+0 -8 Td
+(When an off-topic question produces no chunks above the configured threshold, the system) Tj
+0 -12 Td
+(refuses to guess. Returning a clear message that the answer is absent from the documents) Tj
+0 -12 Td
+(prevents hallucination. Tuning the threshold around zero point three provides a practical) Tj
+0 -12 Td
+(starting point for general prose. Careful evaluation on sample queries helps teams calibrate) Tj
+0 -12 Td
+(recall versus precision.) Tj
+0 -12 Td
+0 -8 Td
+ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 15 0 R >>
+endobj
+15 0 obj
+<< /Length 1032 >>
+stream
+BT
+/F1 13 Tf
+45 760 Td
+(Page 6: Prompt Grounding and Citation Rules) Tj
+/F1 9.5 Tf
+0 -20 Td
+(Strict system prompts instruct the chat model to answer solely from the supplied context) Tj
+0 -12 Td
+(blocks. Each context block explicitly displays the source file name and page number right) Tj
+0 -12 Td
+(above the chunk text. This formatting encourages the model to weave accurate citations) Tj
+0 -12 Td
+(directly into its explanation. Matching the user's language, whether English or Tamil, makes) Tj
+0 -12 Td
+(the assistant approachable for local users.) Tj
+0 -12 Td
+0 -8 Td
+(Deterministic prompt templates simplify debugging and automated regression testing.) Tj
+0 -12 Td
+(Separating retrieval logic from prompt formatting allows engineers to evolve templates) Tj
+0 -12 Td
+(without touching storage code. When context passages disagree, citing both pages lets the) Tj
+0 -12 Td
+(reader inspect the original wording directly. Grounded generation builds trust because every) Tj
+0 -12 Td
+(claim remains auditable.) Tj
+0 -12 Td
+0 -8 Td
+ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 17 0 R >>
+endobj
+17 0 obj
+<< /Length 1103 >>
+stream
+BT
+/F1 13 Tf
+45 760 Td
+(Page 7: Architecture and Dependency Injection) Tj
+/F1 9.5 Tf
+0 -20 Td
+(Clean separation of concerns keeps a growing codebase easy to maintain across milestones.) Tj
+0 -12 Td
+(Interfaces such as IPdfExtractor, ITextChunker, and IIngestionService decouple orchestration) Tj
+0 -12 Td
+(from specific libraries. Registering services through Microsoft dependency injection makes) Tj
+0 -12 Td
+(unit testing straightforward with lightweight fakes. Configuration values live exclusively) Tj
+0 -12 Td
+(in appsettings.json so model names and thresholds never hide inside source files.) Tj
+0 -12 Td
+0 -8 Td
+(Asynchronous I/O patterns scale smoothly when moving from a console prototype to an ASP.NET) Tj
+0 -12 Td
+(Core API. Console applications built with the generic host already share the same logging,) Tj
+0 -12 Td
+(configuration, and DI primitives as web hosts. Consequently, promoting ingestion services) Tj
+0 -12 Td
+(into HTTP endpoints requires minimal refactoring. Disciplined architecture early on saves) Tj
+0 -12 Td
+(days of cleanup during later milestones.) Tj
+0 -12 Td
+0 -8 Td
+ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 19 0 R >>
+endobj
+19 0 obj
+<< /Length 1116 >>
+stream
+BT
+/F1 13 Tf
+45 760 Td
+(Page 8: Error Handling and Operational Resilience) Tj
+/F1 9.5 Tf
+0 -20 Td
+(Production-ready local tools handle missing files, unreadable PDFs, and stopped services) Tj
+0 -12 Td
+(gracefully. If a user supplies an invalid path, the console app logs a concise message and) Tj
+0 -12 Td
+(exits cleanly with a non-zero code. When the Ollama daemon is offline during later) Tj
+0 -12 Td
+(milestones, a friendly message asks the user to start it rather than throwing an unhandled) Tj
+0 -12 Td
+(stack trace. Defensive validation of configuration settings catches bad chunk sizes) Tj
+0 -12 Td
+(immediately at startup.) Tj
+0 -12 Td
+0 -8 Td
+(Duplicate detection via SHA-256 content hashing prevents redundant storage when a user) Tj
+0 -12 Td
+(uploads the same document twice. Logging skipped pages and duplicate uploads gives clear) Tj
+0 -12 Td
+(operational visibility without interrupting batch runs. Every failure path should leave) Tj
+0 -12 Td
+(local state consistent and predictable. Reliability matters just as much in offline desktop) Tj
+0 -12 Td
+(tools as in cloud services.) Tj
+0 -12 Td
+0 -8 Td
+ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 21 0 R >>
+endobj
+21 0 obj
+<< /Length 1056 >>
+stream
+BT
+/F1 13 Tf
+45 760 Td
+(Page 9: Testing and Verification Practices) Tj
+/F1 9.5 Tf
+0 -20 Td
+(Unit tests for text chunking verify word counts, overlap behavior, and sentence boundary) Tj
+0 -12 Td
+(preservation. Testing edge cases like empty pages, single-sentence documents, and oversized) Tj
+0 -12 Td
+(blocks catches subtle off-by-one bugs early. End-to-end verification with a multi-page PDF) Tj
+0 -12 Td
+(confirms that page numbers align accurately with extracted passages. Automated checks give) Tj
+0 -12 Td
+(confidence when tuning overlap parameters or upgrading PdfPig.) Tj
+0 -12 Td
+0 -8 Td
+(Inspecting real console output on representative study notes reveals layout quirks that) Tj
+0 -12 Td
+(synthetic strings might miss. Tables, footnotes, and headers often expose spacing issues in) Tj
+0 -12 Td
+(PDF streams. Iterating on extraction and chunking before adding vector storage ensures) Tj
+0 -12 Td
+(garbage never enters the database. Strong foundations make every subsequent milestone faster) Tj
+0 -12 Td
+(to build and verify.) Tj
+0 -12 Td
+0 -8 Td
+ET
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 23 0 R >>
+endobj
+23 0 obj
+<< /Length 1094 >>
+stream
+BT
+/F1 13 Tf
+45 760 Td
+(Page 10: Roadmap Toward the Full MVP) Tj
+/F1 9.5 Tf
+0 -20 Td
+(Milestone one establishes reliable PDF ingestion and sentence-aware chunking as a standalone) Tj
+0 -12 Td
+(console application. Milestone two connects the pipeline to Ollama embeddings and SQLite) Tj
+0 -12 Td
+(persistence with duplicate protection. Milestone three adds cosine similarity search and) Tj
+0 -12 Td
+(grounded question answering via the local chat model. Milestone four exposes HTTP endpoints) Tj
+0 -12 Td
+(and a clean browser interface for interactive uploads and chat.) Tj
+0 -12 Td
+0 -8 Td
+(Finally, milestone five polishes error messages, documentation, and automated tests so a) Tj
+0 -12 Td
+(newcomer can set up the project within fifteen minutes. Staying strictly within milestone) Tj
+0 -12 Td
+(boundaries prevents premature complexity and keeps each increment testable. Once the core) Tj
+0 -12 Td
+(loop works offline with Wi-Fi disabled, optional enhancements such as Markdown and plain) Tj
+0 -12 Td
+(text support integrate smoothly into the same ingestion pipeline.) Tj
+0 -12 Td
+0 -8 Td
+ET
+endstream
+endobj
+xref
+0 24
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000177 00000 n 
+0000000247 00000 n 
+0000000373 00000 n 
+0000001570 00000 n 
+0000001696 00000 n 
+0000002877 00000 n 
+0000003003 00000 n 
+0000006927 00000 n 
+0000007055 00000 n 
+0000008131 00000 n 
+0000008259 00000 n 
+0000009362 00000 n 
+0000009490 00000 n 
+0000010575 00000 n 
+0000010703 00000 n 
+0000011859 00000 n 
+0000011987 00000 n 
+0000013156 00000 n 
+0000013284 00000 n 
+0000014393 00000 n 
+0000014521 00000 n 
+trailer
+<< /Size 24 /Root 1 0 R >>
+startxref
+15668
+%%EOF
