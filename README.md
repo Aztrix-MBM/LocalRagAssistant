@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="wwwroot/logo.jpg" alt="LocalRagAssistant Logo" width="160" />
+</p>
+
 # Local-First Document RAG Assistant
 
 A private, offline document Q&A assistant that runs completely on your own Windows computer. Upload your lecture notes, contracts, manuals, slides, or reports and ask questions in plain English or Tamil—every answer is grounded in your files with exact source citations, and your documents never leave your machine (*ungal documents machine-ah vittu veliya pogathu*).

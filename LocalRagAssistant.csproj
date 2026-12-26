@@ -6,6 +6,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <RootNamespace>LocalRagAssistant</RootNamespace>
+    <ApplicationIcon>wwwroot\favicon.ico</ApplicationIcon>
     <DefaultItemExcludes>$(DefaultItemExcludes);LocalRagAssistant.Tests\**</DefaultItemExcludes>
   </PropertyGroup>
 
